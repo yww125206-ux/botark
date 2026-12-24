@@ -3,7 +3,6 @@ workflows:
     name: BotArk iOS unsigned IPA
     instance_type: mac_mini_m2
     max_build_duration: 60
-    triggering: {events: [manual]}
     scripts:
       - name: Build unsigned
         script: |
