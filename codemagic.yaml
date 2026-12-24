@@ -1,0 +1,17 @@
+workflows:
+  botark-ios-unsigned:
+    name: BotArk iOS unsigned IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    triggering: {events: [manual]}
+    scripts:
+      - name: Build unsigned
+        script: |
+          xcodebuild build -project ios/BotArk/BotArk.xcodeproj -target BotArk -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO SYMROOT="$PWD/build"
+      - name: Package IPA
+        script: |
+          APP_PATH=$(find build -name "BotArk.app" -type d | head -n 1)
+          test -n "$APP_PATH"
+          mkdir -p Payload && cp -R "$APP_PATH" Payload/
+          zip -qry BotArk.ipa Payload && ls -lh BotArk.ipa
+    artifacts: [BotArk.ipa]
